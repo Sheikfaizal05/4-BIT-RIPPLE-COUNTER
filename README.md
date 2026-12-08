@@ -22,19 +22,57 @@ In timing diagram Q0 is changing as soon as the negative edge of clock pulse is 
 
 ![image](https://github.com/naavaneetha/4-BIT-RIPPLE-COUNTER/assets/154305477/85e1958a-2fc1-49bb-9a9f-d58ccbf3663c)
 
-**Procedure**
-
-/* write all the steps invloved */
 
 **PROGRAM**
 
-/* Program for 4 Bit Ripple Counter and verify its truth table in quartus using Verilog programming.
+~~~
+module RippleCounter4 (
+    input        clk,
+    input        reset,
+    output reg [3:0] count
+);
 
- Developed by: RegisterNumber:
+always @(posedge clk or posedge reset) begin
+    if (reset)
+        count[0] <= 1'b0;
+    else
+        count[0] <= ~count[0];
+end
+
+always @(negedge count[0] or posedge reset) begin
+    if (reset)
+        count[1] <= 1'b0;
+    else
+        count[1] <= ~count[1];
+end
+
+always @(negedge count[1] or posedge reset) begin
+    if (reset)
+        count[2] <= 1'b0;
+    else
+        count[2] <= ~count[2];
+end
+
+always @(negedge count[2] or posedge reset) begin
+    if (reset)
+        count[3] <= 1'b0;
+    else
+        count[3] <= ~count[3];
+end
+
+endmodule
+~~~
+ RegisterNumber:212224240151
 */
 
 **RTL LOGIC FOR 4 Bit Ripple Counter**
+<img width="945" height="503" alt="image" src="https://github.com/user-attachments/assets/431405a3-e7f9-4f7c-877e-c9fb5889c715" />
+
 
 **TIMING DIGRAMS FOR 4 Bit Ripple Counter**
+<img width="1212" height="640" alt="image" src="https://github.com/user-attachments/assets/1806a56c-ab35-4e6e-b3ce-4281aaaef110" />
+
 
 **RESULTS**
+
+Thus,The program executed sucessfully
